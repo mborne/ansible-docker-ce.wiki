@@ -1,10 +1,10 @@
-Note that it is possible to map "root" in docker to local user (ex : "pi") with the following config :
+Note that it is possible to customize uid and gid :
 
 * `/etc/subuid` : 
 
 ```
-mickael:1000:1
-mickael:100000:65536
+pi:1000:1
+pi:100000:65536
 ```
 
 * `/etc/subgid` : 
@@ -13,3 +13,5 @@ mickael:100000:65536
 pi:1000:1
 pi:100000:65536
 ```
+
+With this setup and `{"userns-remap":"pi"}`, "root" user in a container is "pi" on the host
